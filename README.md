@@ -1,39 +1,28 @@
-# Mural Acadêmico — Checkpoint 1
+# Mural Acadêmico Interativo — UNI-CET
 
-## Problema e objetivo
+Protótipo de mural para centralizar comunicados, eventos, atividades, prazos e oportunidades acadêmicas.
 
-A comunidade acadêmica precisa consultar comunicados institucionais, eventos, atividades, prazos e oportunidades em diferentes canais. O Mural Acadêmico é uma prova de conceito que centraliza a publicação e a pesquisa dessas informações para estudantes, professores, coordenadores e demais integrantes da instituição.
+## Execução
+Abra a pasta no VS Code. Utilize Live Server se já estiver instalado, ou execute `python -m http.server 8000` na pasta (se Python estiver disponível) e abra http://localhost:8000. Também é possível abrir index.html diretamente para uma demonstração básica, mas o armazenamento e as notificações podem variar nesse modo.
 
-## Equipe
-- Ludiara Rodrigues Lima
-- Luiz Eduardo Lopes Soares
-- Luiz Gustavo Batista Vaz
+## Arquitetura e decisões
+- HTML5 semântico: cabeçalho, navegação, conteúdo principal, seções e artigos.
+- CSS responsivo, foco visível, contraste e respeito à preferência por movimento reduzido.
+- JavaScript puro: pesquisa sem distinção de acentos, filtros, cadastro e atualização da interface.
+- Eixo 3: Web Component autoral `aviso-card` (Custom Elements, DOM comum) e Notifications API, com permissão explícita e alternativa de confirmação na página.
+- localStorage: persistência no navegador; evento storage atualiza outras abas da mesma origem.
+- Regiões aria-live para resultados e confirmação de cadastro; link para pular navegação.
+- Dados inseridos são exibidos com textContent, evitando interpretação como HTML.
 
-## Eixo tecnológico escolhido
-**Eixo 3 — Tendências Emergentes e Novos Padrões da Web.** A aplicação implementa um Web Component nativo (`<aviso-card>`) com Custom Elements, que recebe dados em JavaScript e gera cartões de comunicados. O eixo foi selecionado no escopo aprovado.
+## Limitações
+Não há servidor, autenticação ou banco compartilhado. Dados não são sincronizados entre dispositivos. Notificações dependem de HTTPS/localhost, suporte e permissão do navegador; não são push remoto. Utilize dados fictícios. Não há garantia de conformidade WCAG integral sem auditoria.
 
-## Acessibilidade
-Estrutura semântica com `header`, `nav`, `main`, `footer`, `button`, campos com `label`, navegação por teclado, indicação visual de foco e região `role="status"` com `aria-live="polite"` para atualizações dinâmicas.
+## Publicação via GitHub Pages
+1. Atualize o repositório público Mural-Academico com index.html, style.css, app.js e README.md na raiz.
+2. Faça commit e push para main (ou a branch principal utilizada).
+3. No GitHub, Settings > Pages > Build and deployment > Deploy from a branch.
+4. Escolha a branch principal e /(root), salve e aguarde a publicação.
+5. Abra o endereço exibido pelo GitHub e execute o roteiro de testes.
 
-## Tecnologias
-HTML5, CSS3, JavaScript, Web Components (Custom Elements), `localStorage`. Deploy previsto: Netlify. Notifications API prevista no escopo para etapas posteriores.
-
-## Como executar
-1. Baixe ou clone o repositório.
-2. Abra o arquivo `index.html` em um navegador moderno (Chrome, Edge ou Firefox). Não há dependências para instalar.
-3. Para desenvolvimento, opcionalmente use a extensão Live Server do VS Code.
-
-## Como testar
-1. Confira os cartões de exemplo na página inicial.
-2. Digite uma palavra no campo de pesquisa e observe o filtro dos cartões.
-3. Escolha uma categoria para filtrar.
-4. Preencha o formulário e clique em **Publicar comunicado**.
-5. Verifique se aparece um novo cartão e a mensagem acessível de sucesso.
-6. Atualize a página e confirme que o comunicado permanece salvo no mesmo navegador (localStorage).
-7. Abra as ferramentas de desenvolvedor e inspecione a tag personalizada `<aviso-card>`.
-
-## Limitações desta PoC
-Os dados são salvos apenas no navegador/dispositivo utilizado, sem sincronização entre usuários. Não há autenticação, moderação nem notificações push nesta etapa. Os dois avisos iniciais são dados ilustrativos, não comunicados institucionais reais.
-
-## Entrega
-Checkpoint 1: repositório público, histórico de commits de integrantes, README e demonstração funcional do Eixo 3 e acessibilidade.
+## Evidências
+Registre URL pública, data, navegador, capturas de tela e resultados reais do Lighthouse. Consulte TESTES.md. Não há métricas de produção verificadas nesta versão.
