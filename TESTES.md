@@ -1,23 +1,24 @@
-# Roteiro de validação — Checkpoint 3
+Validação final de acessibilidade — Unidade 5
 
-Marque somente após executar. Registre falhas e evidências.
+Data dos testes: 03/12/2026
+Ambiente: Google Chrome e aplicação publicada no GitHub Pages.
+Ferramentas: Lighthouse 13.5.0 e Axe DevTools 4.141.0.
+Padrão de referência do Axe: WCAG 2.1 AA.
 
-- [ ] Abrir a página e verificar os dois exemplos iniciais em perfil limpo.
-- [ ] Pesquisar tecnologia; verificar resultado correspondente.
-- [ ] Pesquisar palavra inexistente; verificar zero resultados.
-- [ ] Filtrar Evento; combinar pesquisa e categoria; limpar filtros.
-- [ ] Cadastrar comunicado fictício; verificar confirmação e cartão.
-- [ ] Recarregar a página; confirmar persistência.
-- [ ] Abrir segunda aba da mesma URL; cadastrar na primeira e conferir atualização na segunda.
-- [ ] Usar somente Tab, Shift+Tab, Enter, Espaço e setas; verificar foco, link de salto e formulário.
-- [ ] Usar leitor de tela (Narrador do Windows, Win+Ctrl+Enter); conferir títulos, rótulos, resultados e confirmação.
-- [ ] Testar zoom 200% e largura de 320 px; verificar ausência de rolagem horizontal indevida.
-- [ ] Ativar notificações em localhost/HTTPS; permitir e cadastrar; verificar aviso do sistema. Testar também bloqueio.
-- [ ] Inspecionar aviso-card em Elements e conferir console sem erros.
-- [ ] Na URL publicada, abrir DevTools > Lighthouse, executar Performance, Accessibility, Best Practices e SEO; salvar relatório HTML e capturas.
-- [ ] Executar Axe DevTools se já disponível; registrar resultados e corrigir problemas.
+Resultados das auditorias
 
-## Registro
-URL: ______ | Data: ______ | Navegador: ______
-Performance: ______ | Accessibility: ______ | Best Practices: ______ | SEO: ______
-Falhas/observações: ______
+Página                               Lighthouse Desktop   Lighthouse Mobile    Axe DevTools
+
+Mural Acadêmico (index.html)              100/100            100/100           0 problemas automáticos
+
+Gerenciamento (gerenciamento.html)        100/100            100/100           0 problemas automáticos
+
+Análise dos resultados
+
+As duas páginas apresentaram pontuação máxima de acessibilidade nas auditorias do Lighthouse, tanto em desktop quanto em mobile. Os testes automatizados realizados com o Axe DevTools não identificaram problemas críticos, sérios, moderados ou leves.
+
+Os resultados demonstram o atendimento aos critérios automatizados avaliados pelas ferramentas, contribuindo para uma interface mais acessível e inclusiva.
+
+Conclusão
+
+A aplicação apresentou resultados satisfatórios nas auditorias automatizadas de acessibilidade, atendendo ao foco estabelecido para a Unidade 5 da disciplina. Ressalta-se que os testes automatizados não substituem integralmente as avaliações manuais de acessibilidade e usabilidade.
