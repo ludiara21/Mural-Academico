@@ -1,28 +1,31 @@
-# Mural Acadêmico Interativo — UNI-CET
+# Mural Acadêmico — UNI-CET
 
-Protótipo de mural para centralizar comunicados, eventos, atividades, prazos e oportunidades acadêmicas.
+Projeto de Acessibilidade e UX Inclusiva (Unidade 5). Centraliza avisos, eventos, atividades, prazos e oportunidades para a comunidade acadêmica.
+
+Equipe: Ludiara Rodrigues Lima; Luiz Eduardo Lopes Soares; Luiz Gustavo Batista Vaz.
 
 ## Execução
-Abra a pasta no VS Code. Utilize Live Server se já estiver instalado, ou execute `python -m http.server 8000` na pasta (se Python estiver disponível) e abra http://localhost:8000. Também é possível abrir index.html diretamente para uma demonstração básica, mas o armazenamento e as notificações podem variar nesse modo.
+Abra `index.html` via Live Server ou acesse https://ludiara21.github.io/Mural-Academico/ após publicar os arquivos na raiz da branch main. HTML5, CSS3 e JavaScript nativos, sem dependências. GitHub Pages substitui o Netlify previsto inicialmente pela integração com o repositório. O localStorage não é backend: dados ficam no mesmo navegador e origem. Notificações dependem de HTTPS, suporte e permissão.
 
-## Arquitetura e decisões
-- HTML5 semântico: cabeçalho, navegação, conteúdo principal, seções e artigos.
-- CSS responsivo, foco visível, contraste e respeito à preferência por movimento reduzido.
-- JavaScript puro: pesquisa sem distinção de acentos, filtros, cadastro e atualização da interface.
-- Eixo 3: Web Component autoral `aviso-card` (Custom Elements, DOM comum) e Notifications API, com permissão explícita e alternativa de confirmação na página.
-- localStorage: persistência no navegador; evento storage atualiza outras abas da mesma origem.
-- Regiões aria-live para resultados e confirmação de cadastro; link para pular navegação.
-- Dados inseridos são exibidos com textContent, evitando interpretação como HTML.
+## Telas e acessibilidade
+
+### 1. Mural — `index.html`
+- Idioma pt-BR, título descritivo, header, nav, main, section, article e footer; um h1 e h2 nos cartões reutilizáveis.
+- Menu com aria-current, link de salto para main e foco visível; links, botões e campos nativos operáveis por teclado.
+- Pesquisa e filtro com labels associados por for/id; botão de limpar filtros devolve foco à pesquisa.
+- Contagem e ausência de resultados em região role=status, aria-live=polite e aria-atomic=true; anúncios de pesquisa com pequeno atraso.
+- Notificações opcionais com estado textual e anúncio de mudança de permissão.
+- Layout responsivo, fontes relativas nos componentes e cores de alto contraste planejado; sem imagens informativas ou ícones decorativos.
+
+### 2. Gerenciamento — `gerenciamento.html`
+- Idioma pt-BR, título distinto, um h1, header, nav, main, section e footer.
+- Menu com aria-current, link de salto, foco visível, formulário e botão nativos.
+- Labels explícitos para título, categoria e descrição; campos required, limites de caracteres e instrução textual de obrigatoriedade.
+- Validação de campos vazios e mensagens de falha de armazenamento ou sucesso em role=status, aria-live=polite e aria-atomic=true.
+- Link de retorno ao mural; layout responsivo e estilos compartilhados; sem imagens informativas.
+
+## Validação da versão de duas páginas
+Executar Lighthouse Accessibility e axe DevTools em cada página publicada; registrar resultados reais. Testar Tab, Shift+Tab, Enter, Espaço, Esc quando aplicável, link de salto, leitor de tela, zoom 200%, contraste e publicação seguida de consulta no mural. Não há menus expansíveis ou modais personalizados. Resultados anteriores (98 Lighthouse desktop/mobile e zero problemas axe) pertencem à versão de uma página, não à presente versão.
 
 ## Limitações
-Não há servidor, autenticação ou banco compartilhado. Dados não são sincronizados entre dispositivos. Notificações dependem de HTTPS/localhost, suporte e permissão do navegador; não são push remoto. Utilize dados fictícios. Não há garantia de conformidade WCAG integral sem auditoria.
-
-## Publicação via GitHub Pages
-1. Atualize o repositório público Mural-Academico com index.html, style.css, app.js e README.md na raiz.
-2. Faça commit e push para main (ou a branch principal utilizada).
-3. No GitHub, Settings > Pages > Build and deployment > Deploy from a branch.
-4. Escolha a branch principal e /(root), salve e aguarde a publicação.
-5. Abra o endereço exibido pelo GitHub e execute o roteiro de testes.
-
-## Evidências
-Registre URL pública, data, navegador, capturas de tela e resultados reais do Lighthouse. Consulte TESTES.md. Não há métricas de produção verificadas nesta versão.
+Sem servidor, autenticação ou compartilhamento entre dispositivos. Sincronização entre abas da mesma origem pelo evento storage. Web Component aviso-card e Notifications API mantidos como recursos adicionais.

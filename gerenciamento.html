@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Mural Acadêmico para divulgação de comunicados, eventos e oportunidades." />
+  <title>Gerenciamento de comunicados | UNI-CET</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Acessibilidade: permite pular a navegação repetitiva. -->
+  <a class="pular-conteudo" href="#principal">Pular para o conteúdo principal</a>
+  <header class="topo"><div class="container"><p class="marca">UNI-CET · Mural Acadêmico</p><p>Informações da comunidade acadêmica em um só lugar</p></div></header>
+  <nav aria-label="Navegação principal" class="navegacao"><div class="container"><a href="index.html">Mural</a><a href="gerenciamento.html" aria-current="page">Novo comunicado</a></div></nav>
+  <main class="container" id="principal" tabindex="-1">
+    <section id="cadastro" aria-labelledby="titulo-cadastro" class="painel"><h1 id="titulo-cadastro">Cadastrar comunicado</h1><p>Os campos são obrigatórios. Os avisos ficam neste navegador.</p><form id="formulario"><label for="titulo">Título<input id="titulo" maxlength="100" required /></label><label for="categoria">Categoria<select id="categoria" required><option value="">Selecione</option><option>Comunicado</option><option>Evento</option><option>Atividade</option><option>Prazo</option><option>Oportunidade</option></select></label><label for="descricao">Descrição<textarea id="descricao" rows="4" maxlength="1000" required></textarea></label><button type="submit">Publicar comunicado</button><p id="confirmacao" role="status" aria-live="polite" aria-atomic="true"></p></form><p><a href="index.html">Consultar comunicados publicados</a></p></section>
+    <!-- Região viva: anuncia resultados e confirmações sem mover o foco. -->
+    <div id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+  <footer><div class="container">Mural Acadêmico · Projeto acadêmico · UNI-CET</div></footer>
+</body>
+</html>
